@@ -108,6 +108,20 @@ main{position:relative;z-index:1;display:block}
 .hero .lead{display:block;color:#f7e5ed!important}
 .hero .btn{display:inline-flex!important;visibility:visible!important;opacity:1!important}
 
+
+/* Robust rendering fallback for mobile WebViews */
+body:before,body:after{display:none!important}
+body{background:radial-gradient(ellipse at 50% 0%,#6b294c 0%,#1a0d1c 42%,#100b14 100%)!important;isolation:auto!important}
+main{position:relative!important;z-index:auto!important;display:block!important}
+section{display:flex!important;min-height:90vh;position:relative!important;opacity:1!important;visibility:visible!important}
+.hero{min-height:100vh!important;min-height:100svh!important;padding:150px 24px 90px!important;justify-content:center!important}
+.hero>*{display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;position:relative!important;color:#fff2f7!important}
+.hero .small{font:12px Arial,sans-serif!important;letter-spacing:.25em!important;color:#f4c6d8!important;margin:0 0 28px!important}
+.hero h1{font-size:clamp(38px,10vw,70px)!important;line-height:1.12!important;font-weight:400!important;color:#fff2f7!important;margin:0 auto 24px!important}
+.hero .lead{font-size:clamp(18px,5vw,25px)!important;line-height:1.6!important;color:#f7e5ed!important}
+.hero .btn{display:inline-flex!important;color:white!important}
+.reveal{opacity:1!important;visibility:visible!important;transform:none!important}
+
 </style></head>
 <body>
 <header class="top"><span>A little universe</span><span>Just for you <span class="heart">♥</span></span></header>
@@ -183,8 +197,7 @@ main{position:relative;z-index:1;display:block}
 <footer>A LITTLE UNIVERSE · JUST FOR YOU ♥</footer>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button aria-label="Close photo">×</button><img alt="Selected memory"></div>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
 const lb=document.getElementById('lightbox'),big=lb.querySelector('img');
 document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{big.src=b.dataset.full;lb.classList.add('open');document.body.style.overflow='hidden'}));
 function close(){lb.classList.remove('open');document.body.style.overflow='';big.src=''}
