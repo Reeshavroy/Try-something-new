@@ -122,6 +122,13 @@ section{display:flex!important;min-height:90vh;position:relative!important;opaci
 .hero .btn{display:inline-flex!important;color:white!important}
 .reveal{opacity:1!important;visibility:visible!important;transform:none!important}
 
+
+/* Reliable mobile heart-catching game */
+#heart-board{min-height:260px;height:260px;position:relative;overflow:hidden;touch-action:manipulation}
+#heart-board .heart-token{position:absolute!important;display:grid!important;place-items:center!important;z-index:5!important;width:54px!important;height:58px!important;padding:0!important;border:0!important;background:transparent!important;color:#ff9bc5!important;font-size:42px!important;line-height:1!important;opacity:1!important;visibility:visible!important;transform:none;animation:heart-float-mobile 2.8s ease-in-out forwards!important;pointer-events:auto!important}
+@keyframes heart-float-mobile{0%{transform:translateY(35px) scale(.8);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-100px) scale(1.12);opacity:.95}}
+#start-hearts{position:relative;z-index:8;touch-action:manipulation;min-height:52px}
+
 </style></head>
 <body>
 <header class="top"><span>A little universe</span><span>Just for you <span class="heart">♥</span></span></header>
@@ -198,6 +205,9 @@ section{display:flex!important;min-height:90vh;position:relative!important;opaci
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button aria-label="Close photo">×</button><img alt="Selected memory"></div>
 <script>
 document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+
+/* Rebind game with touch-friendly, always-visible heart targets */
+(()=>{const board=document.getElementById('heart-board'),score=document.getElementById('heart-score'),status=document.getElementById('heart-status');let start=document.getElementById('start-hearts');if(!board||!score||!status||!start)return;start.replaceWith(start.cloneNode(true));start=document.getElementById('start-hearts');let count=0,running=false,spawn=null,stop=null;function end(){running=false;clearInterval(spawn);clearTimeout(stop);status.textContent=count>=7?'You caught 7 hearts! You make my world brighter. ♥':'Lovely try! Tap play again and catch 7 hearts. ♥';start.textContent='Play again';}function add(){if(!running)return;const h=document.createElement('button');h.type='button';h.className='heart-token';h.textContent=['♥','💗','♡'][Math.floor(Math.random()*3)];h.setAttribute('aria-label','Tap to catch heart');h.style.left=(8+Math.random()*76)+'%';h.style.top=(48+Math.random()*38)+'%';h.addEventListener('pointerdown',e=>{e.preventDefault();if(!running)return;count++;score.textContent='HEARTS CAUGHT: '+count+' / 7';h.remove();if(count>=7)end()},{once:true});board.appendChild(h);setTimeout(()=>h.remove(),2900);}start.addEventListener('click',e=>{e.preventDefault();clearInterval(spawn);clearTimeout(stop);board.innerHTML='';count=0;running=true;score.textContent='HEARTS CAUGHT: 0 / 7';status.textContent='Tap the pink hearts as they appear!';start.textContent='Restart game';add();spawn=setInterval(add,750);stop=setTimeout(end,25000);});})();
 const lb=document.getElementById('lightbox'),big=lb.querySelector('img');
 document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{big.src=b.dataset.full;lb.classList.add('open');document.body.style.overflow='hidden'}));
 function close(){lb.classList.remove('open');document.body.style.overflow='';big.src=''}
