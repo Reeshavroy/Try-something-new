@@ -94,6 +94,20 @@ footer{padding:34px 20px 55px;text-align:center;color:#bfa3b1;font:10px Arial,sa
 .surprise-close{border:1px solid #f3b4ce;border-radius:99px;background:transparent;color:white;padding:12px 24px;margin-top:20px}
 @media(prefers-reduced-motion:reduce){.music-disc{animation:none!important}}
 
+
+/* Visibility safety fix: keep the opening message visible on mobile browsers */
+body{isolation:isolate}
+body:before{z-index:-1}
+body:after{z-index:0}
+.top{z-index:30}
+main{position:relative;z-index:1;display:block}
+.hero{position:relative;z-index:1;min-height:100vh;min-height:100svh;padding-top:130px;padding-bottom:90px}
+.hero>*{position:relative;z-index:2;visibility:visible!important;opacity:1!important;transform:none!important}
+.hero .small{display:block;color:#f4c6d8!important;font-size:12px!important}
+.hero h1{display:block;color:#fff2f7!important;font-size:clamp(40px,10vw,76px)!important;line-height:1.08!important}
+.hero .lead{display:block;color:#f7e5ed!important}
+.hero .btn{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+
 </style></head>
 <body>
 <header class="top"><span>A little universe</span><span>Just for you <span class="heart">♥</span></span></header>
